@@ -27,6 +27,8 @@ The benchmark dataset is available at:
 Per-model evaluation results are available at:
 [cis-lmu/GlotOCR-bench-v1.0-results](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench-v1.0-results)
 
+The leaderboard at [cisnlp.github.io/GlotOCR-bench](https://cisnlp.github.io/GlotOCR-bench/) reads its numbers from [`results/`](results/): [`results/index.json`](results/index.json) describes the benchmark (metrics, tiers, variants) and lists one JSON file per model and variant (`results/plain/<model>.json`, `results/old/<model>.json`, the degraded rendering), each with the overall and tier scores and, for every script, its Acc@5, CER and number of samples.
+
 ---
 
 ## Dataset

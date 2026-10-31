@@ -1,0 +1,80 @@
+{
+ "name": "GlotOCR-Bench",
+ "title": "GlotOCR Bench: OCR Models Still Struggle Beyond a Handful of Unicode Scripts",
+ "paper": "https://arxiv.org/abs/2604.12978",
+ "arxiv": "2604.12978",
+ "code": "https://github.com/cisnlp/GlotOCR-bench",
+ "version": "v1.0",
+ "date": "April 2026",
+ "metrics": {
+  "acc5": "Acc@5 (%): share of samples with CER at most 5%; higher is better",
+  "cer": "CER (%): character error rate; lower is better",
+  "overall": "Overall Acc@5 = (high + mid + low) / 3",
+  "high": "Acc@5 on the high-resource tier",
+  "mid": "Acc@5 on the mid-resource tier (mean over its scripts)",
+  "low": "Acc@5 on the low-resource tier (mean over its scripts)",
+  "macro_cer": "unweighted mean CER over all scripts",
+  "samples": "number of test samples of the script"
+ },
+ "tiers": {
+  "high": {
+   "label": "High",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "mid": {
+   "label": "Mid",
+   "scripts": [
+    "Arab",
+    "Cyrl",
+    "Deva",
+    "Hani",
+    "Jpan",
+    "Hang",
+    "Grek",
+    "Hebr",
+    "Thai"
+   ]
+  },
+  "low": {
+   "label": "Low",
+   "scripts": "all remaining scripts"
+  }
+ },
+ "script_order_reference": "gemini-3.1-flash-lite-preview",
+ "variants": {
+  "plain": {
+   "label": "Plain",
+   "description": "clean rendering",
+   "models": [
+    "results/plain/deepseek-ocr2-vllm.json",
+    "results/plain/dots-mocr.json",
+    "results/plain/dots-ocr.json",
+    "results/plain/firered-ocr.json",
+    "results/plain/gemini-3.1-flash-lite-preview.json",
+    "results/plain/glm-ocr-v2.json",
+    "results/plain/gpt-4.1.json",
+    "results/plain/hunyuan-ocr.json",
+    "results/plain/lighton-ocr2.json",
+    "results/plain/nanonets-ocr2.json",
+    "results/plain/olmocr2-vllm.json",
+    "results/plain/paddleocr-vl-1.5.json",
+    "results/plain/qwen3-vl-8b.json",
+    "results/plain/rolm-ocr.json"
+   ]
+  },
+  "old": {
+   "label": "Degraded",
+   "description": "aged document simulation",
+   "models": [
+    "results/old/dots-mocr.json",
+    "results/old/dots-ocr.json",
+    "results/old/glm-ocr-v2.json",
+    "results/old/gpt-4.1.json",
+    "results/old/hunyuan-ocr.json",
+    "results/old/olmocr2-vllm.json"
+   ]
+  }
+ }
+}
