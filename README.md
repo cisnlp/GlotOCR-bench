@@ -48,11 +48,15 @@ Alternatively, you can download the version we used directly from Hugging Face:
 
 ### 2. Seed Text
 
-Place per-script sentence CSVs in `dataset/seed/seed_data/`. You can generate them from the GlotLID corpus by running:
+Place per-script sentence CSVs in `dataset/seed/seed_data/`. You can generate them from a clone of the GlotLID corpus by running:
 
 ```bash
-python dataset/seed/get_seed.py
+python dataset/seed/get_seed.py --corpus path/to/glotlid-corpus --out dataset/seed/seed_data
 ```
+
+- It reads the trained text of the corpus (its `data/` folder).
+- It skips the `zxx_*` labels (no language), synthetic and random text, and machine-made variants of other files (`-nfd`, `-plain`, ...).
+- Bibles and lyrics are read last, and `_jw` lines are used only if a script has too few other lines.
 
 The GlotLID corpus is available at:
 [cis-lmu/glotlid-corpus](https://huggingface.co/datasets/cis-lmu/glotlid-corpus)
