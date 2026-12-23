@@ -44,7 +44,7 @@ python dataset/fonts/get_fonts.py
 ```
 
 Alternatively, you can download the version we used directly from Hugging Face:
-[kargaranamir/google_fonts](https://huggingface.co/datasets/kargaranamir/google_fonts)
+[cis-lmu/google_fonts](https://huggingface.co/datasets/cis-lmu/google_fonts)
 
 ### 2. Seed Text
 
