@@ -155,7 +155,7 @@ def evaluate_model(model):
 
 # ── entry point ───────────────────────────────────────────────────────────────
 def main():
-    print("Starting UniOCR evaluation")
+    print("Starting GlotOCR Bench evaluation")
     os.makedirs(RESULT_DIR, exist_ok=True)
     for model in MODELS:
         evaluate_model(model)

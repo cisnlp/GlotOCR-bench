@@ -81,8 +81,7 @@ def detect_script(text):
         s_pred = sp(text)[0]
         if s_pred:
             return s_pred
-        else:
-            "None"
+        return "None"
     except Exception:
         return "None"
 

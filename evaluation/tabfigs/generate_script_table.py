@@ -21,7 +21,7 @@ TOP_K       = 5
 UNKNOWN_LABELS = {"Zyyy", "Zzzz", "Zinh", "null", "None", "Unk", "Unknown"}
 
 MODEL_NAMES = {
-    "dots-ocr-1.5+img_plain":                  "dots.ocr-1.5",
+    "dots-mocr+img_plain":                     "dots.mocr",
     "paddleocr-vl-1.5+img_plain":              "PaddleOCR-VL-1.5",
     "gemini-3.1-flash-lite-preview+img_plain":  "Gemini-Flash-Lite",
     "gpt-4.1+img_plain":                        "GPT-4.1",
@@ -41,7 +41,7 @@ MODEL_NAMES = {
 # ── abbreviations ─────────────────────────────────────────────────────────────
 
 MODEL_ABBREVS = {
-    "dots-ocr-1.5+img_plain":                  "dots-1.5",
+    "dots-mocr+img_plain":                     "dots.mocr",
     "paddleocr-vl-1.5+img_plain":              "Paddle-1.5",
     "gemini-3.1-flash-lite-preview+img_plain":  "Gemini-FL",
     "gpt-4.1+img_plain":                        "GPT-4.1",

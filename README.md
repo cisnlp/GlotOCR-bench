@@ -82,7 +82,13 @@ Run the OCR models on the dataset using the scripts provided at:
 
 ### 2. Compute Metrics
 
-Once model outputs are ready, compute CER, Acc@k, and ScriptAcc metrics by running:
+The outputs of the evaluated models are in [cis-lmu/GlotOCR-bench-v1.0-results](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench-v1.0-results), one folder per model and image variant. `evaluation/metrics/configs.py` reads them from a local copy:
+
+```bash
+hf download cis-lmu/GlotOCR-bench-v1.0-results --repo-type dataset --local-dir GlotOCR-bench-v1.0-results
+```
+
+Set `DATASET_ROOT` in `configs.py` to that folder, then compute CER, Acc@k, and ScriptAcc metrics by running:
 
 ```bash
 cd evaluation/metrics
@@ -90,6 +96,23 @@ python main.py
 ```
 
 Results are saved per model under `evaluation/res_v1.0/`, including per-script, per-language, and tier-level (high / mid / low resource) breakdowns.
+
+### 3. Metrics
+
+- CER is the Levenshtein distance divided by the length of the ground truth, with all whitespace removed and capped at 1.
+- To allow for small expected variations in the output, each sample gets the lowest CER of six comparisons: as written, against the reversed ground truth, both lowercased, lowercased and reversed, with nonspacing marks (Unicode category Mn) removed from the output, and lowercased with those marks removed.
+- Reported scores are therefore upper bounds of a strict CER.
+- Acc@k is the share of samples with CER of at most k%.
+- ScriptAcc is the share of outputs whose main script (by [GlotScript](https://github.com/cisnlp/GlotScript)) is the expected script.
+- Tiers: high = Latn; mid = Arab, Cyrl, Deva, Hani, Jpan, Hang, Grek, Hebr, Thai; low = all other scripts. A tier score is the mean over its scripts, and Overall is the mean of the three tiers.
+
+---
+
+## License
+
+- Code in this repository: MIT ([LICENSE](LICENSE)).
+- Benchmark data ([cis-lmu/GlotOCR-bench](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench)): GlotOCR Open Evaluation License v1.0, for evaluation only. Its metadata is CC0-1.0, and each text keeps the license of its source (see the dataset card).
+- Fonts ([cis-lmu/google_fonts](https://huggingface.co/datasets/cis-lmu/google_fonts)): SIL Open Font License 1.1.
 
 ---
 

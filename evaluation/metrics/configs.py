@@ -1,34 +1,37 @@
 import os
 import re
 
-DATASET_ROOT = "../../../uniOCR.bench-v1.0-results"
-# DATASET_ROOT = "../../../uniOCR-results-with-hint"
+# Local copy of the model outputs:
+#   hf download cis-lmu/GlotOCR-bench-v1.0-results --repo-type dataset --local-dir ../../../GlotOCR-bench-v1.0-results
+DATASET_ROOT = "../../../GlotOCR-bench-v1.0-results"
+# With ground-truth hints (gpt-4.1+img_plain_hint), gated dataset cis-lmu/GlotOCR-results-with-hint:
+# DATASET_ROOT = "../../../GlotOCR-results-with-hint"
 
 RESULT_DIR = "../res_v1.0"
 
+# One folder per model and image variant in DATASET_ROOT
 MODELS = [
     # "gpt-4.1+img_plain_hint",
-    "gpt-4.1+img_plain",
-    # "dots-ocr+img_old_document",
-    # "dots-ocr-1.5+img_old_document",
-    # "glm-ocr-v2+img_old_document",
-    # "gpt-4.1+img_old_document",
-    # "hunyuan-ocr+img_old_document",
-    # "olmocr2-vllm+img_old_document",
-    "glm-ocr-v2+img_plain",
-    "dots-ocr-1.5+img_plain",
-    "paddleocr-vl-1.5+img_plain",
-    "gemini-3.1-flash-lite-preview+img_plain",
-    "dots-ocr+img_plain",
     "deepseek-ocr2-vllm+img_plain",
-    # "paddleocr-vl+img_plain",
-    "olmocr2-vllm+img_plain",
-    "nanonets-ocr2+img_plain",
+    "dots-mocr+img_plain",
+    "dots-ocr+img_plain",
     "firered-ocr+img_plain",
-    "lighton-ocr2+img_plain",
-    "rolm-ocr+img_plain",
+    "gemini-3.1-flash-lite-preview+img_plain",
+    "glm-ocr-v2+img_plain",
+    "gpt-4.1+img_plain",
     "hunyuan-ocr+img_plain",
+    "lighton-ocr2+img_plain",
+    "nanonets-ocr2+img_plain",
+    "olmocr2-vllm+img_plain",
+    "paddleocr-vl-1.5+img_plain",
     "qwen3-vl-8b+img_plain",
+    "rolm-ocr+img_plain",
+    "dots-mocr+img_old_document",
+    "dots-ocr+img_old_document",
+    "glm-ocr-v2+img_old_document",
+    "gpt-4.1+img_old_document",
+    "hunyuan-ocr+img_old_document",
+    "olmocr2-vllm+img_old_document",
 ]
 
 # ---------- firered extractor ----------

@@ -11,7 +11,7 @@ RESULT_DIR  = "../res_v1.0"
 OUTPUT_FILE = "main_tab.tex"
 
 MODEL_NAMES = {
-    "dots-ocr-1.5+img_plain":                  "dots.ocr-1.5",
+    "dots-mocr+img_plain":                     "dots.mocr",
     "paddleocr-vl-1.5+img_plain":              "PaddleOCR-VL-1.5",
     "gemini-3.1-flash-lite-preview+img_plain":  "Gemini 3.1 Flash-Lite",
     "gpt-4.1+img_plain":                        "GPT4.1",
@@ -165,7 +165,7 @@ def main():
 \begin{table}[ht]
 \centering
 \caption{%
-  UniOCR results across resource tiers.
+  GlotOCR Bench results across resource tiers.
   \textbf{High}: Latin (1 script).
   \textbf{Mid}: 9 scripts (Arab, Cyrl, Deva, Hani, Jpan, Hang, Grek, Hebr, Thai).
   \textbf{Low}: 148 remaining scripts.
@@ -173,7 +173,7 @@ def main():
   CER$\downarrow$; Acc$\uparrow$ (\%).
   \textbf{Bold} = best; \underline{underline} = 2nd best.
 }
-\label{tab:uniocr}
+\label{tab:glotocr}
 \vspace{4pt}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{l | cccc | cccc | cccc | cccc}
