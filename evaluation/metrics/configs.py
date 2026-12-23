@@ -269,6 +269,44 @@ def extract_glm(markdown):
 
 # ---------- default extractor ----------
 
+def extract_churro(markdown):
+    """CHURRO's HistoricalDocument XML to plain text.
+
+    Copy of extract_actual_text_from_xml from github.com/stanford-oval/Churro
+    (tooling/evaluation/xml_utils.py, commit 23c3ac6), the function CHURRO's own evaluation uses.
+    """
+    import xml.etree.ElementTree as ET
+
+    def local(tag):
+        return tag.rsplit("}", 1)[1] if "}" in tag else tag
+
+    xml = markdown
+    if "HistoricalDocument" not in xml:
+        return xml
+    for tag in ("Description", "Deletion", "Illegible", "Gap"):
+        if f"<{tag}" in xml:
+            xml = re.sub(rf"<{tag}\b[^>]*>.*?</{tag}>", "", xml, flags=re.DOTALL)
+            xml = re.sub(rf"<{tag}\b[^>]*/>", "", xml)
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return ""
+    pages = []
+    for page in root.iter():
+        if local(page.tag) != "Page":
+            continue
+        sections = []
+        for child in page.iter():
+            if local(child.tag) not in {"Header", "Body", "Footer"}:
+                continue
+            lines = [line.strip() for line in child.itertext() if line.strip()]
+            if lines:
+                sections.append("\n".join(lines))
+        if sections:
+            pages.append("\n".join(sections))
+    return "\n\n".join(pages).strip()
+
+
 def extract_default(markdown):
     if markdown is None:
         return ""
@@ -285,7 +323,9 @@ EXTRACTORS = {
     # "paddleocr-vl+img_plain": extract_paddleocr,
     "qwen3-vl-8b+img_plain": extract_qwen3,
     "deepseek-ocr2-vllm+img_plain": extract_deepseek,
-    "glm-ocr-v2+img_plain": extract_glm
+    "glm-ocr-v2+img_plain": extract_glm,
+    "churro-3b+img_plain": extract_churro,
+    "churro-3b+img_old_document": extract_churro,
 }
 
 for model in MODELS:

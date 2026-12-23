@@ -48,6 +48,7 @@
    "label": "Plain",
    "description": "clean rendering",
    "models": [
+    "results/plain/churro-3b.json",
     "results/plain/deepseek-ocr2-vllm.json",
     "results/plain/dots-mocr.json",
     "results/plain/dots-ocr.json",
@@ -60,9 +61,12 @@
     "results/plain/nanonets-ocr2.json",
     "results/plain/olmocr2-vllm.json",
     "results/plain/paddleocr-vl-1.5.json",
+    "results/plain/qianfan-ocr.json",
     "results/plain/qwen3-vl-8b.json",
     "results/plain/rolm-ocr.json",
-    "results/plain/tesseract.json"
+    "results/plain/surya-ocr-2.json",
+    "results/plain/tesseract.json",
+    "results/plain/unlimited-ocr-2.json"
    ]
   },
   "old": {

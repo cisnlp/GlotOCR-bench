@@ -86,6 +86,10 @@ Run the OCR models on the dataset using the scripts provided at:
 
 Models that are not there, or that we run differently, have a script in `evaluation/ocr/`:
 - `tesseract.py`: Tesseract 5 with the tessdata_best script models. Tesseract is told the script of each image. Scripts without a model use the Latin model.
+- `churro.py`: CHURRO (stanford-oval/churro-3B) on vLLM, with its own prompt. Its XML output is turned into text with CHURRO's own extractor.
+- `qianfan.py`: Qianfan-OCR (baidu/Qianfan-OCR) on vLLM, with the prompt "Parse this document to Markdown."
+- `surya_ocr2.py`: Surya OCR 2 through the uv-scripts/ocr script, reading the local benchmark files.
+- `unlimited_ocr2.py`: Unlimited-OCR-2 (baidu/Unlimited-OCR-2) on its SGLang build, one page per request.
 
 `evaluation/metrics/export_results.py` writes the leaderboard files in `results/` from the metrics of one run.
 
