@@ -84,6 +84,11 @@ python dataset/ocr_generator/export.py
 Run the OCR models on the dataset using the scripts provided at:
 [uv-scripts/ocr](https://huggingface.co/datasets/uv-scripts/ocr)
 
+Models that are not there, or that we run differently, have a script in `evaluation/ocr/`:
+- `tesseract.py`: Tesseract 5 with the tessdata_best script models. Tesseract is told the script of each image. Scripts without a model use the Latin model.
+
+`evaluation/metrics/export_results.py` writes the leaderboard files in `results/` from the metrics of one run.
+
 ### 2. Compute Metrics
 
 The outputs of the evaluated models are in [cis-lmu/GlotOCR-bench-v1.0-results](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench-v1.0-results), one folder per model and image variant. `evaluation/metrics/configs.py` reads them from a local copy:

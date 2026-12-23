@@ -26,12 +26,14 @@ MODELS = [
     "paddleocr-vl-1.5+img_plain",
     "qwen3-vl-8b+img_plain",
     "rolm-ocr+img_plain",
+    "tesseract+img_plain",
     "dots-mocr+img_old_document",
     "dots-ocr+img_old_document",
     "glm-ocr-v2+img_old_document",
     "gpt-4.1+img_old_document",
     "hunyuan-ocr+img_old_document",
     "olmocr2-vllm+img_old_document",
+    "tesseract+img_old_document",
 ]
 
 # ---------- firered extractor ----------

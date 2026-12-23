@@ -61,7 +61,8 @@
     "results/plain/olmocr2-vllm.json",
     "results/plain/paddleocr-vl-1.5.json",
     "results/plain/qwen3-vl-8b.json",
-    "results/plain/rolm-ocr.json"
+    "results/plain/rolm-ocr.json",
+    "results/plain/tesseract.json"
    ]
   },
   "old": {
@@ -73,7 +74,8 @@
     "results/old/glm-ocr-v2.json",
     "results/old/gpt-4.1.json",
     "results/old/hunyuan-ocr.json",
-    "results/old/olmocr2-vllm.json"
+    "results/old/olmocr2-vllm.json",
+    "results/old/tesseract.json"
    ]
   }
  }
