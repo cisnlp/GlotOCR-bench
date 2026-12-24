@@ -1,5 +1,6 @@
 import os
 import re
+import html
 
 # Local copy of the model outputs:
 #   hf download cis-lmu/GlotOCR-bench-v1.0-results --repo-type dataset --local-dir ../../../GlotOCR-bench-v1.0-results
@@ -307,6 +308,48 @@ def extract_churro(markdown):
     return "\n\n".join(pages).strip()
 
 
+_REASONING_START = re.compile(r"^(the (document|image|text|page)|this (document|image|is)|i (will|need|can|see)|i'll|okay|ok,|let me|here is|here's)", re.I)
+
+
+def extract_numarkdown(markdown):
+    """NuMarkdown often drops its <think>/<answer> tags: keep the fenced markdown, drop the reasoning."""
+    if markdown is None:
+        return ""
+    text = re.sub(r"<think>.*?(</think>|$)", "", str(markdown), flags=re.S)
+    m = re.search(r"<answer>(.*?)(</answer>|$)", text, re.S)
+    if m:
+        text = m.group(1)
+    text = re.sub(r"<\|(begin|end)_of_box\|>", "", text)
+    blocks = re.findall(r"```[a-zA-Z]*\n(.*?)```", text, re.S)
+    if blocks:
+        return "\n".join(b.strip() for b in blocks).strip()
+    if "```" in text:
+        text = text.split("```")[0]
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    keep = [p for p in paras if not _REASONING_START.match(p)]
+    return "\n".join(keep).strip()
+
+
+def extract_doctags(markdown):
+    """SmolDocling DocTags: drop tags and the four location numbers that open each element."""
+    if markdown is None:
+        return ""
+    text = re.sub(r"<loc_\d+>", "", str(markdown))
+    text = re.sub(r"(?:\d+>){4}", "", text)
+    text = re.sub(r"</?[a-z_]+[^<>]*>?|</+", "\n", text)
+    return "\n".join(line.strip() for line in text.splitlines() if line.strip())
+
+
+def extract_html(markdown):
+    """Models that answer in HTML (Qari-OCR): drop the tags, keep the text."""
+    if markdown is None:
+        return ""
+    import html
+    text = re.sub(r"<br\s*/?>|</(p|h[1-6]|div|li|tr)>", "\n", str(markdown), flags=re.I)
+    text = re.sub(r"<[^>]+>", "", text)
+    return "\n".join(line.strip() for line in html.unescape(text).splitlines() if line.strip())
+
+
 def extract_default(markdown):
     if markdown is None:
         return ""
@@ -323,11 +366,54 @@ EXTRACTORS = {
     # "paddleocr-vl+img_plain": extract_paddleocr,
     "qwen3-vl-8b+img_plain": extract_qwen3,
     "deepseek-ocr2-vllm+img_plain": extract_deepseek,
+    "deepseek-ocr-vllm+img_plain": extract_deepseek,
+    "unlimited-ocr+img_plain": extract_deepseek,
     "glm-ocr-v2+img_plain": extract_glm,
     "churro-3b+img_plain": extract_churro,
     "churro-3b+img_old_document": extract_churro,
+    "qari-ocr-0.3+img_plain": extract_html,
+    "chandra+img_plain": extract_html,
+    "numarkdown-ocr+img_plain": extract_numarkdown,
+    "glm-4.1v-9b-thinking+img_plain": extract_numarkdown,
+    "ovis2.5-9b+img_plain": extract_numarkdown,
+    "smoldocling-ocr+img_plain": extract_doctags,
+    "lighton-ocr+img_plain": extract_lighton,
+    "lighton-ocr3+img_plain": extract_lighton,
 }
 
 for model in MODELS:
     if model not in EXTRACTORS:
         EXTRACTORS[model] = extract_default
+
+# ---------- Markup cleanup, applied after every extractor ----------
+# The reference texts never contain * | < ` or backslashes. Leading "# " is in 5 of 16,375 references, "- " in 77 (kept).
+
+_TABLE_RULE = re.compile(r"[\s|:\-]+")
+_LATEX_WRAP = re.compile(r"\\(?:text|mathrm|mathbf|textbf|textit|mathit|operatorname)\s*\{([^{}]*)\}")
+
+
+def clean_markup(text):
+    """Remove markdown, HTML and LaTeX markup that a model adds around the text it reads."""
+    t = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    t = re.sub(r"</?think>", "", t)
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)                      # markdown images
+    t = re.sub(r"<br\s*/?>|</(p|div|li|tr|h\d)>", "\n", t, flags=re.I)
+    t = re.sub(r"<[^<>]{0,200}>", "", t)                                 # other HTML tags
+    for _ in range(3):
+        t = _LATEX_WRAP.sub(r"\1", t)
+    t = re.sub(r"\$\$|\\[()\[\]]", "", t)                              # $$ \( \) \[ \]
+    t = "\n".join(l for l in t.split("\n") if not ("---" in l and _TABLE_RULE.fullmatch(l)))  # table rules
+    t = t.replace("|", " ").replace("*", "").replace("`", "")
+    t = re.sub(r"^\s{0,3}#{1,6}\s+", "", t, flags=re.M)                  # headings
+    t = re.sub(r"[ \t]+\n", "\n", t)
+    return html.unescape(t).strip()
+
+
+class _Cleaned(dict):
+    """EXTRACTORS[name] returns the model's extractor followed by clean_markup."""
+    def __getitem__(self, key):
+        base = dict.__getitem__(self, key)
+        return lambda md: clean_markup(base(md))
+
+
+EXTRACTORS = _Cleaned(EXTRACTORS)

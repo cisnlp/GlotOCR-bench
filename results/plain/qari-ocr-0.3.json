@@ -1,0 +1,27 @@
+{
+ "model": "qari-ocr-0.3",
+ "variant": "plain",
+ "display": "Qari-OCR v0.3",
+ "type": "open",
+ "macro_cer": 19.19,
+ "overall": null,
+ "non_latin": null,
+ "macro": null,
+ "latin": null,
+ "high": null,
+ "mid": null,
+ "low": null,
+ "historic": null,
+ "v1": null,
+ "coverage": "1/158",
+ "scripts": [
+  {
+   "code": "Arab",
+   "name": "Arabic",
+   "tier": "high",
+   "acc5": 25.25,
+   "cer": 19.19,
+   "samples": 400
+  }
+ ]
+}

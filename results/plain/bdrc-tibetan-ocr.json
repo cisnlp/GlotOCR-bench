@@ -1,0 +1,27 @@
+{
+ "model": "bdrc-tibetan-ocr",
+ "variant": "plain",
+ "display": "BDRC Tibetan OCR",
+ "type": "open",
+ "macro_cer": 7.14,
+ "overall": null,
+ "non_latin": null,
+ "macro": null,
+ "latin": null,
+ "high": null,
+ "mid": null,
+ "low": null,
+ "historic": null,
+ "v1": null,
+ "coverage": "1/158",
+ "scripts": [
+  {
+   "code": "Tibt",
+   "name": "Tibetan",
+   "tier": "low",
+   "acc5": 78.0,
+   "cer": 7.14,
+   "samples": 100
+  }
+ ]
+}

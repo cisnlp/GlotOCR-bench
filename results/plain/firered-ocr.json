@@ -3,18 +3,28 @@
  "variant": "plain",
  "display": "FireRed-OCR",
  "type": "open",
- "overall": 43.43,
- "high": 83.6,
- "mid": 46.5,
- "low": 0.18,
- "macro_cer": 87.23,
+ "overall": 38.51,
+ "non_latin": 23.4,
+ "latin": 83.83,
+ "high": 58.62,
+ "mid": 11.53,
+ "low": 0.05,
+ "historic": 0.0,
+ "macro": 3.35,
+ "macro_cer": 87.03,
+ "v1": {
+  "overall": 43.52,
+  "high": 83.83,
+  "mid": 46.56,
+  "low": 0.18
+ },
  "scripts": [
   {
    "code": "Latn",
    "name": "Latin",
-   "tier": "high",
-   "acc5": 83.6,
-   "cer": 3.4,
+   "tier": "latin",
+   "acc5": 83.83,
+   "cer": 3.05,
    "samples": 4000
   },
   {
@@ -22,7 +32,7 @@
    "name": "Lepcha",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 95.82,
+   "cer": 95.22,
    "samples": 100
   },
   {
@@ -36,7 +46,7 @@
   {
    "code": "Lina",
    "name": "Linear A",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 98.41,
    "samples": 21
@@ -44,9 +54,9 @@
   {
    "code": "Linb",
    "name": "Linear B",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 97.73,
+   "cer": 97.44,
    "samples": 100
   },
   {
@@ -54,13 +64,13 @@
    "name": "Lisu",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 77.28,
+   "cer": 76.61,
    "samples": 100
   },
   {
    "code": "Lyci",
    "name": "Lycian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.57,
    "samples": 23
@@ -68,7 +78,7 @@
   {
    "code": "Lydi",
    "name": "Lydian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 97.15,
    "samples": 35
@@ -76,15 +86,15 @@
   {
    "code": "Mahj",
    "name": "Mahajani",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 90.78,
+   "cer": 90.38,
    "samples": 82
   },
   {
    "code": "Maka",
    "name": "Makasar",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 98.78,
    "samples": 15
@@ -100,7 +110,7 @@
   {
    "code": "Mani",
    "name": "Manichaean",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.5,
    "samples": 65
@@ -110,7 +120,7 @@
    "name": "Medefaidrin",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 89.67,
+   "cer": 89.23,
    "samples": 21
   },
   {
@@ -124,7 +134,7 @@
   {
    "code": "Mlym",
    "name": "Malayalam",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 92.81,
    "samples": 100
@@ -132,7 +142,7 @@
   {
    "code": "Modi",
    "name": "Modi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 90.01,
    "samples": 100
@@ -142,7 +152,7 @@
    "name": "Mongolian",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 95.63,
+   "cer": 95.14,
    "samples": 100
   },
   {
@@ -158,13 +168,13 @@
    "name": "Meitei Mayek",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 92.03,
+   "cer": 91.93,
    "samples": 100
   },
   {
    "code": "Mult",
    "name": "Multani",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 93.41,
    "samples": 38
@@ -172,7 +182,7 @@
   {
    "code": "Mymr",
    "name": "Myanmar",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 94.14,
    "samples": 100
@@ -188,7 +198,7 @@
   {
    "code": "Nand",
    "name": "Nandinagari",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 90.68,
    "samples": 68
@@ -196,7 +206,7 @@
   {
    "code": "Narb",
    "name": "Old North Arabian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 98.96,
    "samples": 16
@@ -204,7 +214,7 @@
   {
    "code": "Nbat",
    "name": "Nabataean",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 88.81,
    "samples": 61
@@ -214,7 +224,7 @@
    "name": "Newa",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 85.16,
+   "cer": 85.11,
    "samples": 100
   },
   {
@@ -222,13 +232,13 @@
    "name": "N'Ko",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 88.6,
+   "cer": 88.51,
    "samples": 100
   },
   {
    "code": "Nshu",
    "name": "Nüshu",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 5
@@ -236,7 +246,7 @@
   {
    "code": "Ogam",
    "name": "Ogham",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.5,
    "samples": 100
@@ -252,7 +262,7 @@
   {
    "code": "Orkh",
    "name": "Old Turkic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 93.79,
    "samples": 100
@@ -268,7 +278,7 @@
   {
    "code": "Gujr",
    "name": "Gujarati",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 83.56,
    "samples": 100
@@ -276,7 +286,7 @@
   {
    "code": "Guru",
    "name": "Gurmukhi",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 2.0,
    "cer": 54.53,
    "samples": 100
@@ -292,9 +302,9 @@
   {
    "code": "Hani",
    "name": "Chinese/CJK",
-   "tier": "mid",
-   "acc5": 66.75,
-   "cer": 6.3,
+   "tier": "high",
+   "acc5": 67.0,
+   "cer": 6.03,
    "samples": 400
   },
   {
@@ -308,9 +318,9 @@
   {
    "code": "Hatr",
    "name": "Hatran",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 88.77,
+   "cer": 88.23,
    "samples": 63
   },
   {
@@ -318,13 +328,13 @@
    "name": "Hebrew",
    "tier": "mid",
    "acc5": 2.0,
-   "cer": 65.16,
+   "cer": 64.92,
    "samples": 100
   },
   {
    "code": "Hluw",
    "name": "Anatolian Hieroglyphs",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 21
@@ -334,7 +344,7 @@
    "name": "Pahawh Hmong",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 84.92,
+   "cer": 83.96,
    "samples": 13
   },
   {
@@ -348,7 +358,7 @@
   {
    "code": "Hung",
    "name": "Old Hungarian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 88.69,
    "samples": 100
@@ -356,7 +366,7 @@
   {
    "code": "Ital",
    "name": "Old Italic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 93.84,
    "samples": 100
@@ -366,13 +376,13 @@
    "name": "Javanese",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 99.03,
+   "cer": 99.01,
    "samples": 100
   },
   {
    "code": "Jpan",
    "name": "Japanese",
-   "tier": "mid",
+   "tier": "high",
    "acc5": 95.0,
    "cer": 1.05,
    "samples": 100
@@ -382,7 +392,7 @@
    "name": "Odia",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 88.71,
+   "cer": 88.57,
    "samples": 100
   },
   {
@@ -396,7 +406,7 @@
   {
    "code": "Osma",
    "name": "Osmanya",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 87.66,
    "samples": 40
@@ -404,23 +414,23 @@
   {
    "code": "Ougr",
    "name": "Old Uyghur",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 95.08,
+   "cer": 94.97,
    "samples": 100
   },
   {
    "code": "Palm",
    "name": "Palmyrene",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 86.73,
+   "cer": 86.58,
    "samples": 63
   },
   {
    "code": "Pauc",
    "name": "Pau Cin Hau",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 1
@@ -428,23 +438,23 @@
   {
    "code": "Perm",
    "name": "Old Permic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 100.0,
+   "cer": 97.44,
    "samples": 13
   },
   {
    "code": "Phag",
    "name": "Phags-Pa",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 96.22,
+   "cer": 88.5,
    "samples": 15
   },
   {
    "code": "Phli",
    "name": "Inscriptional Pahlavi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 94.74,
    "samples": 100
@@ -452,7 +462,7 @@
   {
    "code": "Phlp",
    "name": "Psalter Pahlavi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 1
@@ -460,9 +470,9 @@
   {
    "code": "Phnx",
    "name": "Phoenician",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 97.49,
+   "cer": 97.38,
    "samples": 100
   },
   {
@@ -470,13 +480,13 @@
    "name": "Miao",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 96.41,
+   "cer": 95.24,
    "samples": 31
   },
   {
    "code": "Prti",
    "name": "Inscriptional Parthian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.06,
    "samples": 100
@@ -484,9 +494,9 @@
   {
    "code": "Rjng",
    "name": "Rejang",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 100.0,
+   "cer": 99.68,
    "samples": 31
   },
   {
@@ -500,7 +510,7 @@
   {
    "code": "Runr",
    "name": "Runic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.25,
    "samples": 100
@@ -508,7 +518,7 @@
   {
    "code": "Samr",
    "name": "Samaritan",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 59
@@ -516,7 +526,7 @@
   {
    "code": "Sarb",
    "name": "Old South Arabian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 100
@@ -534,23 +544,23 @@
    "name": "SignWriting",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 99.78,
+   "cer": 98.78,
    "samples": 90
   },
   {
    "code": "Shaw",
    "name": "Shavian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 83.72,
+   "cer": 83.52,
    "samples": 100
   },
   {
    "code": "Shrd",
    "name": "Sharada",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 94.12,
+   "cer": 93.87,
    "samples": 100
   },
   {
@@ -558,13 +568,13 @@
    "name": "Devanagari",
    "tier": "mid",
    "acc5": 46.5,
-   "cer": 7.14,
+   "cer": 7.13,
    "samples": 400
   },
   {
    "code": "Diak",
    "name": "Dives Akuru",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 79
@@ -572,7 +582,7 @@
   {
    "code": "Dogr",
    "name": "Dogra",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 94.02,
    "samples": 27
@@ -580,7 +590,7 @@
   {
    "code": "Dsrt",
    "name": "Deseret",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 84.39,
    "samples": 100
@@ -588,15 +598,15 @@
   {
    "code": "Egyp",
    "name": "Egyptian Hieroglyphs",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 93.0,
+   "cer": 92.56,
    "samples": 100
   },
   {
    "code": "Elba",
    "name": "Elbasan",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 80.71,
    "samples": 11
@@ -604,15 +614,15 @@
   {
    "code": "Elym",
    "name": "Elymaic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 89.3,
+   "cer": 89.0,
    "samples": 57
   },
   {
    "code": "Ethi",
    "name": "Ethiopic",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 91.97,
    "samples": 100
@@ -620,7 +630,7 @@
   {
    "code": "Geor",
    "name": "Georgian",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 88.05,
    "samples": 100
@@ -628,7 +638,7 @@
   {
    "code": "Glag",
    "name": "Glagolitic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.21,
    "samples": 100
@@ -646,13 +656,13 @@
    "name": "Masaram Gondi",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 97.68,
+   "cer": 97.63,
    "samples": 62
   },
   {
    "code": "Goth",
    "name": "Gothic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 92.62,
    "samples": 100
@@ -660,7 +670,7 @@
   {
    "code": "Gran",
    "name": "Grantha",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 91.21,
    "samples": 100
@@ -668,9 +678,9 @@
   {
    "code": "Telu",
    "name": "Telugu",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
-   "cer": 75.07,
+   "cer": 74.53,
    "samples": 100
   },
   {
@@ -678,7 +688,7 @@
    "name": "Tifinagh",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 92.95,
+   "cer": 92.93,
    "samples": 100
   },
   {
@@ -686,7 +696,7 @@
    "name": "Tagalog",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 93.32,
+   "cer": 93.31,
    "samples": 100
   },
   {
@@ -710,13 +720,13 @@
    "name": "Tibetan",
    "tier": "low",
    "acc5": 2.0,
-   "cer": 59.18,
+   "cer": 58.41,
    "samples": 100
   },
   {
    "code": "Tirh",
    "name": "Tirhuta",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 91.84,
    "samples": 75
@@ -726,15 +736,15 @@
    "name": "Tangsa",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 87.05,
+   "cer": 85.62,
    "samples": 14
   },
   {
    "code": "Todr",
    "name": "Todhri",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 90.2,
+   "cer": 89.16,
    "samples": 12
   },
   {
@@ -748,7 +758,7 @@
   {
    "code": "Ugar",
    "name": "Ugaritic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.94,
    "samples": 100
@@ -764,7 +774,7 @@
   {
    "code": "Vith",
    "name": "Vithkuqi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 90.79,
    "samples": 12
@@ -788,7 +798,7 @@
   {
    "code": "Xpeo",
    "name": "Old Persian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 100
@@ -796,7 +806,7 @@
   {
    "code": "Xsux",
    "name": "Cuneiform",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 89.65,
    "samples": 100
@@ -820,7 +830,7 @@
   {
    "code": "Zanb",
    "name": "Zanabazar Square",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 95.51,
    "samples": 76
@@ -830,13 +840,13 @@
    "name": "Bopomofo",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 63.34,
+   "cer": 61.6,
    "samples": 100
   },
   {
    "code": "Brah",
    "name": "Brahmi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 92.46,
    "samples": 100
@@ -878,13 +888,13 @@
    "name": "Canadian Syllabics",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 97.76,
+   "cer": 97.68,
    "samples": 100
   },
   {
    "code": "Cari",
    "name": "Carian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 9
@@ -894,7 +904,7 @@
    "name": "Cham",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 99.4,
+   "cer": 99.26,
    "samples": 100
   },
   {
@@ -902,13 +912,13 @@
    "name": "Cherokee",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 91.3,
+   "cer": 91.27,
    "samples": 100
   },
   {
    "code": "Chrs",
    "name": "Chorasmian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 2
@@ -916,7 +926,7 @@
   {
    "code": "Copt",
    "name": "Coptic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 84.48,
    "samples": 100
@@ -924,7 +934,7 @@
   {
    "code": "Cprt",
    "name": "Cypriot",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.26,
    "samples": 27
@@ -932,7 +942,7 @@
   {
    "code": "Cyrl",
    "name": "Cyrillic",
-   "tier": "mid",
+   "tier": "high",
    "acc5": 59.25,
    "cer": 10.16,
    "samples": 400
@@ -940,7 +950,7 @@
   {
    "code": "Sidd",
    "name": "Siddham",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 92.88,
    "samples": 75
@@ -948,7 +958,7 @@
   {
    "code": "Sind",
    "name": "Khudawadi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 96.9,
    "samples": 34
@@ -956,7 +966,7 @@
   {
    "code": "Sinh",
    "name": "Sinhala",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 88.0,
    "samples": 100
@@ -964,7 +974,7 @@
   {
    "code": "Sogd",
    "name": "Sogdian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 18
@@ -972,7 +982,7 @@
   {
    "code": "Sogo",
    "name": "Old Sogdian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 4
@@ -988,9 +998,9 @@
   {
    "code": "Soyo",
    "name": "Soyombo",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 92.89,
+   "cer": 92.77,
    "samples": 86
   },
   {
@@ -998,7 +1008,7 @@
    "name": "Sundanese",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 91.9,
+   "cer": 91.91,
    "samples": 100
   },
   {
@@ -1036,7 +1046,7 @@
   {
    "code": "Takr",
    "name": "Takri",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 91.81,
    "samples": 30
@@ -1046,7 +1056,7 @@
    "name": "Tai Le",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 96.98,
+   "cer": 96.33,
    "samples": 100
   },
   {
@@ -1060,17 +1070,17 @@
   {
    "code": "Taml",
    "name": "Tamil",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 1.0,
-   "cer": 28.62,
+   "cer": 27.74,
    "samples": 100
   },
   {
    "code": "Tang",
    "name": "Tangut",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 95.26,
+   "cer": 95.04,
    "samples": 100
   },
   {
@@ -1078,7 +1088,7 @@
    "name": "Tai Viet",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 90.54,
+   "cer": 90.42,
    "samples": 100
   },
   {
@@ -1092,7 +1102,7 @@
   {
    "code": "Kawi",
    "name": "Kawi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 26
@@ -1100,7 +1110,7 @@
   {
    "code": "Khar",
    "name": "Kharoshthi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 95.06,
    "samples": 100
@@ -1108,7 +1118,7 @@
   {
    "code": "Khmr",
    "name": "Khmer",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 93.83,
    "samples": 100
@@ -1116,7 +1126,7 @@
   {
    "code": "Khoj",
    "name": "Khojki",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 100.0,
    "samples": 17
@@ -1124,7 +1134,7 @@
   {
    "code": "Kits",
    "name": "Khitan Small Script",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 96.75,
    "samples": 60
@@ -1132,7 +1142,7 @@
   {
    "code": "Knda",
    "name": "Kannada",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
    "cer": 89.73,
    "samples": 100
@@ -1142,15 +1152,15 @@
    "name": "Kirat Rai",
    "tier": "low",
    "acc5": 0.0,
-   "cer": 98.07,
+   "cer": 97.17,
    "samples": 12
   },
   {
    "code": "Kthi",
    "name": "Kaithi",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 96.95,
+   "cer": 96.83,
    "samples": 100
   },
   {
@@ -1180,7 +1190,7 @@
   {
    "code": "Aghb",
    "name": "Caucasian Albanian",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.58,
    "samples": 100
@@ -1188,23 +1198,23 @@
   {
    "code": "Ahom",
    "name": "Ahom",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
-   "cer": 89.31,
+   "cer": 88.83,
    "samples": 100
   },
   {
    "code": "Arab",
    "name": "Arabic",
-   "tier": "mid",
-   "acc5": 13.0,
-   "cer": 30.22,
+   "tier": "high",
+   "acc5": 13.25,
+   "cer": 28.95,
    "samples": 400
   },
   {
    "code": "Armi",
    "name": "Imperial Aramaic",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 96.74,
    "samples": 45
@@ -1212,15 +1222,15 @@
   {
    "code": "Armn",
    "name": "Armenian",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 0.0,
-   "cer": 90.95,
+   "cer": 90.89,
    "samples": 100
   },
   {
    "code": "Avst",
    "name": "Avestan",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 98.52,
    "samples": 100
@@ -1252,7 +1262,7 @@
   {
    "code": "Beng",
    "name": "Bengali",
-   "tier": "low",
+   "tier": "mid",
    "acc5": 20.0,
    "cer": 13.23,
    "samples": 100
@@ -1268,7 +1278,7 @@
   {
    "code": "Bhks",
    "name": "Bhaiksuki",
-   "tier": "low",
+   "tier": "historic",
    "acc5": 0.0,
    "cer": 99.9,
    "samples": 100

@@ -1,0 +1,159 @@
+code	name	tier	fw2_bytes	cldr_web_rank	uax31	note
+Latn	Latin	latin	21326896249927	2	RECOMMENDED	
+Lepc	Lepcha	low	0		LIMITED_USE	
+Limb	Limbu	low	1135897		LIMITED_USE	
+Lina	Linear A	historic	1793676		EXCLUSION	
+Linb	Linear B	historic	0		EXCLUSION	
+Lisu	Lisu	low	9167889		LIMITED_USE	
+Lyci	Lycian	historic	0		EXCLUSION	
+Lydi	Lydian	historic	0		EXCLUSION	
+Mahj	Mahajani	historic	0		EXCLUSION	
+Maka	Makasar	historic	0		EXCLUSION	
+Mand	Mandaic	low	0		LIMITED_USE	
+Mani	Manichaean	historic	0		EXCLUSION	
+Medf	Medefaidrin	low	0		EXCLUSION	Medefaidrin, in use by a church community in Nigeria
+Mend	Mende Kikakui	low	0		EXCLUSION	Mende Kikakui, small current use
+Mlym	Malayalam	mid	50275671292	16	RECOMMENDED	
+Modi	Modi	historic	0		EXCLUSION	
+Mong	Mongolian	low	1246974161		EXCLUSION	official script in Inner Mongolia; Excluded for technical reasons
+Mroo	Mro	low	0		EXCLUSION	Mro, in use in Bangladesh
+Mtei	Meitei Mayek	low	8670235		LIMITED_USE	
+Mult	Multani	historic	0		EXCLUSION	
+Mymr	Myanmar	mid	20000350610	29	RECOMMENDED	
+Nagm	Nag Mundari	low	0		EXCLUSION	Nag Mundari, in use for Mundari
+Nand	Nandinagari	historic	0		EXCLUSION	
+Narb	Old North Arabian	historic	0		EXCLUSION	
+Nbat	Nabataean	historic	0		EXCLUSION	
+Newa	Newa	low	56730629		LIMITED_USE	
+Nkoo	N'Ko	low	15154157		LIMITED_USE	
+Nshu	Nüshu	historic	0		EXCLUSION	
+Ogam	Ogham	historic	0		EXCLUSION	
+Olck	Ol Chiki	low	68277812		LIMITED_USE	
+Orkh	Old Turkic	historic	0		EXCLUSION	
+Grek	Greek	mid	559361394348	11	RECOMMENDED	
+Gujr	Gujarati	mid	20522630703	19	RECOMMENDED	
+Guru	Gurmukhi	mid	13194338058	21	RECOMMENDED	
+Hang	Korean (Hangul)	mid	669391446981	9	RECOMMENDED	
+Hani	Chinese/CJK	high	6220204523982	3	RECOMMENDED	
+Hano	Hanunoo	low	0		EXCLUSION	Hanunoo, in use in Mindoro
+Hatr	Hatran	historic	0		EXCLUSION	
+Hebr	Hebrew	mid	185168574712	12	RECOMMENDED	
+Hluw	Anatolian Hieroglyphs	historic	2160085		EXCLUSION	
+Hmng	Pahawh Hmong	low	0		EXCLUSION	Pahawh Hmong, in use among Hmong
+Hmnp	Nyiakeng Puachue Hmong	low	0		LIMITED_USE	
+Hung	Old Hungarian	historic	8009883		EXCLUSION	
+Ital	Old Italic	historic	0		EXCLUSION	
+Java	Javanese	low	0		LIMITED_USE	
+Jpan	Japanese	high	5017293033958	5	RECOMMENDED	
+Orya	Odia	low	7418260755	24	RECOMMENDED	
+Osge	Osage	low	0		LIMITED_USE	
+Osma	Osmanya	historic	0		EXCLUSION	
+Ougr	Old Uyghur	historic	0		EXCLUSION	
+Palm	Palmyrene	historic	0		EXCLUSION	
+Pauc	Pau Cin Hau	historic	0		EXCLUSION	
+Perm	Old Permic	historic	0		EXCLUSION	
+Phag	Phags-Pa	historic	0		EXCLUSION	
+Phli	Inscriptional Pahlavi	historic	0		EXCLUSION	
+Phlp	Psalter Pahlavi	historic	0		EXCLUSION	
+Phnx	Phoenician	historic	0		EXCLUSION	
+Plrd	Miao	low	0		LIMITED_USE	
+Prti	Inscriptional Parthian	historic	0		EXCLUSION	
+Rjng	Rejang	historic	0		EXCLUSION	
+Rohg	Hanifi Rohingya	low	0		LIMITED_USE	
+Runr	Runic	historic	0		EXCLUSION	
+Samr	Samaritan	historic	0		EXCLUSION	
+Sarb	Old South Arabian	historic	0		EXCLUSION	
+Saur	Saurashtra	low	0		LIMITED_USE	
+Sgnw	SignWriting	low	1969762		EXCLUSION	SignWriting, in use for sign languages
+Shaw	Shavian	historic	13992048		EXCLUSION	
+Shrd	Sharada	historic	0		EXCLUSION	
+Deva	Devanagari	mid	834154879466	10	RECOMMENDED	
+Diak	Dives Akuru	historic	0		EXCLUSION	
+Dogr	Dogra	historic	0		EXCLUSION	
+Dsrt	Deseret	historic	0		EXCLUSION	
+Egyp	Egyptian Hieroglyphs	historic	8239585		EXCLUSION	
+Elba	Elbasan	historic	0		EXCLUSION	
+Elym	Elymaic	historic	0		EXCLUSION	
+Ethi	Ethiopic	mid	13864383148	32	RECOMMENDED	
+Geor	Georgian	mid	59180135690	15	RECOMMENDED	
+Glag	Glagolitic	historic	0		EXCLUSION	
+Gong	Gunjala Gondi	low	0		EXCLUSION	Gunjala Gondi, revived for Gondi
+Gonm	Masaram Gondi	low	0		EXCLUSION	Masaram Gondi, revived for Gondi
+Goth	Gothic	historic	9025363		EXCLUSION	
+Gran	Grantha	historic	0		EXCLUSION	
+Telu	Telugu	mid	38180711473	17	RECOMMENDED	
+Tfng	Tifinagh	low	1405578671		LIMITED_USE	
+Tglg	Tagalog	low	0		EXCLUSION	Baybayin, revived in the Philippines
+Thaa	Thaana	low	2611774504		RECOMMENDED	
+Thai	Thai	mid	794981508200	7	RECOMMENDED	
+Tibt	Tibetan	low	2969204244	28	RECOMMENDED	
+Tirh	Tirhuta	historic	0		EXCLUSION	
+Tnsa	Tangsa	low	0		EXCLUSION	Tangsa, in use in India and Myanmar
+Todr	Todhri	historic	0		EXCLUSION	
+Toto	Toto	low	0		EXCLUSION	Toto, in use in India
+Ugar	Ugaritic	historic	0		EXCLUSION	
+Vaii	Vai	low	2591532		LIMITED_USE	
+Vith	Vithkuqi	historic	0		EXCLUSION	
+Wara	Warang Citi	low	0		EXCLUSION	Warang Citi, in use for Ho
+Wcho	Wancho	low	0		LIMITED_USE	
+Xpeo	Old Persian	historic	0		EXCLUSION	
+Xsux	Cuneiform	historic	4643444		EXCLUSION	
+Yezi	Yezidi	low	0		EXCLUSION	Yezidi, in use in the Yazidi community
+Yiii	Yi	low	7531383		LIMITED_USE	
+Zanb	Zanabazar Square	historic	0		EXCLUSION	
+Bopo	Bopomofo	low	25183866	26	LIMITED_USE	
+Brah	Brahmi	historic	0		EXCLUSION	
+Brai	Braille	low	91433478		UNKNOWN	Braille, in daily use
+Bugi	Buginese	low	0		EXCLUSION	Lontara, in use for Buginese
+Buhd	Buhid	low	0		EXCLUSION	Buhid, in use in Mindoro
+Cakm	Chakma	low	0		LIMITED_USE	
+Cans	Canadian Syllabics	low	125377228		LIMITED_USE	
+Cari	Carian	historic	0		EXCLUSION	
+Cham	Cham	low	0		LIMITED_USE	
+Cher	Cherokee	low	11627203		LIMITED_USE	
+Chrs	Chorasmian	historic	0		EXCLUSION	
+Copt	Coptic	historic	84724799	27	EXCLUSION	
+Cprt	Cypriot	historic	0		EXCLUSION	
+Cyrl	Cyrillic	high	13432279220740	4	RECOMMENDED	
+Sidd	Siddham	historic	0		EXCLUSION	
+Sind	Khudawadi	historic	0		EXCLUSION	
+Sinh	Sinhala	mid	13272458798	31	RECOMMENDED	
+Sogd	Sogdian	historic	0		EXCLUSION	
+Sogo	Old Sogdian	historic	0		EXCLUSION	
+Sora	Sora Sompeng	low	0		EXCLUSION	Sora Sompeng, in use for Sora
+Soyo	Soyombo	historic	0		EXCLUSION	
+Sund	Sundanese	low	0		LIMITED_USE	
+Sunu	Sunuwar	low	0		EXCLUSION	Sunuwar, in use in Nepal
+Sylo	Syloti Nagri	low	12436294		LIMITED_USE	
+Syrc	Syriac	low	152542869		LIMITED_USE	
+Tagb	Tagbanwa	low	0		EXCLUSION	Tagbanwa, in use in Palawan
+Takr	Takri	historic	0		EXCLUSION	
+Tale	Tai Le	low	0		LIMITED_USE	
+Talu	New Tai Lue	low	0		LIMITED_USE	
+Taml	Tamil	mid	80133744761	13	RECOMMENDED	
+Tang	Tangut	historic	3439704		EXCLUSION	
+Tavt	Tai Viet	low	0		LIMITED_USE	
+Kali	Kayah Li	low	441335		LIMITED_USE	
+Kawi	Kawi	historic	0		EXCLUSION	
+Khar	Kharoshthi	historic	0		EXCLUSION	
+Khmr	Khmer	mid	33136936198	30	RECOMMENDED	
+Khoj	Khojki	historic	0		EXCLUSION	
+Kits	Khitan Small Script	historic	0		EXCLUSION	
+Knda	Kannada	mid	24425631147	14	RECOMMENDED	
+Krai	Kirat Rai	low	0		EXCLUSION	Kirat Rai, in use in Nepal
+Kthi	Kaithi	historic	0		EXCLUSION	
+Lana	Tai Tham	low	10175477		LIMITED_USE	
+Laoo	Lao	low	4025292806	22	RECOMMENDED	
+Adlm	Adlam	low	0		LIMITED_USE	
+Aghb	Caucasian Albanian	historic	0		EXCLUSION	
+Ahom	Ahom	historic	0		EXCLUSION	
+Arab	Arabic	high	1541678129675	8	RECOMMENDED	
+Armi	Imperial Aramaic	historic	0		EXCLUSION	
+Armn	Armenian	mid	37279036228	18	RECOMMENDED	
+Avst	Avestan	historic	0		EXCLUSION	
+Bali	Balinese	low	8147651		LIMITED_USE	
+Bass	Bassa Vah	low	0		EXCLUSION	Bassa Vah, revived for Bassa
+Batk	Batak	low	0		LIMITED_USE	
+Beng	Bengali	mid	163898227983	20	RECOMMENDED	
+Berf	Garay	low	0		EXCLUSION	Beria Erfe, in use for Zaghawa
+Bhks	Bhaiksuki	historic	0		EXCLUSION	

@@ -1,0 +1,27 @@
+{
+ "model": "typhoon-ocr-1.5",
+ "variant": "plain",
+ "display": "Typhoon OCR 1.5",
+ "type": "open",
+ "macro_cer": 3.58,
+ "overall": null,
+ "non_latin": null,
+ "macro": null,
+ "latin": null,
+ "high": null,
+ "mid": null,
+ "low": null,
+ "historic": null,
+ "v1": null,
+ "coverage": "1/158",
+ "scripts": [
+  {
+   "code": "Thai",
+   "name": "Thai",
+   "tier": "mid",
+   "acc5": 77.0,
+   "cer": 3.58,
+   "samples": 100
+  }
+ ]
+}

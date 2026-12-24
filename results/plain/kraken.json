@@ -1,0 +1,67 @@
+{
+ "model": "kraken",
+ "variant": "plain",
+ "display": "Kraken",
+ "type": "open",
+ "macro_cer": 32.75,
+ "overall": null,
+ "non_latin": null,
+ "macro": null,
+ "latin": null,
+ "high": null,
+ "mid": null,
+ "low": null,
+ "historic": null,
+ "v1": null,
+ "coverage": "6/158",
+ "scripts": [
+  {
+   "code": "Latn",
+   "name": "Latin",
+   "tier": "latin",
+   "acc5": 28.48,
+   "cer": 14.85,
+   "samples": 4000
+  },
+  {
+   "code": "Grek",
+   "name": "Greek",
+   "tier": "mid",
+   "acc5": 43.0,
+   "cer": 9.45,
+   "samples": 100
+  },
+  {
+   "code": "Hebr",
+   "name": "Hebrew",
+   "tier": "mid",
+   "acc5": 13.0,
+   "cer": 34.67,
+   "samples": 100
+  },
+  {
+   "code": "Jpan",
+   "name": "Japanese",
+   "tier": "high",
+   "acc5": 0.0,
+   "cer": 94.42,
+   "samples": 100
+  },
+  {
+   "code": "Syrc",
+   "name": "Syriac",
+   "tier": "low",
+   "acc5": 18.0,
+   "cer": 19.57,
+   "samples": 100
+  },
+  {
+   "code": "Arab",
+   "name": "Arabic",
+   "tier": "high",
+   "acc5": 16.5,
+   "cer": 23.54,
+   "samples": 400
+  }
+ ]
+}

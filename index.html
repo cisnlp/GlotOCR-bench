@@ -20,6 +20,7 @@ header{display:flex;align-items:flex-start;justify-content:space-between;margin-
 h1{font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.1;color:var(--ink)}
 h1 em{font-style:italic;color:var(--accent)}
 .header-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.header-links{display:flex;flex-wrap:wrap;gap:14px}
 .paper-link{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);text-decoration:none;border-bottom:1px solid var(--border-strong);transition:color .2s}
 .paper-link:hover{color:var(--accent)}
 .date-tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:.06em}
@@ -28,7 +29,7 @@ h1 em{font-style:italic;color:var(--accent)}
 .stat-card .label{font-size:11px;color:var(--ink3);letter-spacing:.04em;margin-bottom:3px}
 .stat-card .value{font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;color:var(--ink);line-height:1.1}
 .stat-card .sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);margin-top:2px}
-.tab-nav{display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:3px;margin-bottom:18px;width:fit-content}
+.tab-nav{display:flex;gap:2px;max-width:100%;overflow-x:auto;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:3px;margin-bottom:18px;width:fit-content}
 .tab-btn{padding:7px 18px;border:none;border-radius:var(--radius);background:transparent;color:var(--ink3);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
 .tab-btn:hover{color:var(--ink)}
 .tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(26,25,22,.10)}
@@ -69,12 +70,17 @@ td{padding:10px 13px;vertical-align:middle;overflow:hidden}
 .bar-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink2);min-width:38px;text-align:right;flex-shrink:0}
 .bar-overall{background:var(--accent2)}
 .bar-high{background:var(--accent3)}
+.bar-latin{background:#0F6E56}
+.bar-nonlatin{background:#5B3A8E}
+.bar-historic{background:#8A857C}
 .bar-mid{background:var(--gold)}
 .bar-low{background:var(--accent)}
 .tier-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:100px}
 .tier-high{background:rgba(27,77,142,.12);color:var(--accent3)}
 .tier-mid{background:rgba(184,147,39,.15);color:#7A6010}
 .tier-low{background:rgba(200,73,15,.12);color:var(--accent)}
+.tier-latin{background:rgba(15,110,86,.12);color:#0F6E56}
+.tier-historic{background:rgba(90,86,78,.12);color:var(--ink2)}
 .var-btn{padding:4px 12px;border:1px solid var(--border-strong);border-radius:100px;background:transparent;color:var(--ink3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;cursor:pointer;transition:all .15s}
 .var-btn:hover{background:var(--surface);color:var(--ink)}
 .var-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -113,7 +119,11 @@ footer a{color:var(--ink3);text-decoration:underline}
     <h1>GlotOCR-Bench <em>Leaderboard</em></h1>
   </div>
   <div class="header-meta">
-    <a class="paper-link" id="paper-link" href="#" target="_blank">↗ View paper</a>
+    <div class="header-links">
+      <a class="paper-link" id="paper-link" href="#" target="_blank">↗ View paper</a>
+      <a class="paper-link" href="https://github.com/cisnlp/GlotOCR-bench" target="_blank">↗ GitHub</a>
+      <a class="paper-link" href="https://huggingface.co/datasets/cis-lmu/GlotOCR-bench" target="_blank">↗ Dataset</a>
+    </div>
     <span class="date-tag" id="date-tag"></span>
   </div>
 </header>
@@ -128,6 +138,8 @@ footer a{color:var(--ink3);text-decoration:underline}
 <div class="tab-nav">
   <button class="tab-btn active" onclick="switchTab('overall',this)">Overall rankings</button>
   <button class="tab-btn" onclick="switchTab('script',this)">Per-script view</button>
+  <button class="tab-btn" onclick="switchTab('model',this)">Per-model view</button>
+  <button class="tab-btn" onclick="switchTab('best',this)">Best per script</button>
 </div>
 
 <!-- OVERALL -->
@@ -142,25 +154,31 @@ footer a{color:var(--ink3);text-decoration:underline}
     <button class="var-btn active" id="vbtn-plain" onclick="setVariant('plain',this)">Plain</button>
     <button class="var-btn" id="vbtn-old" onclick="setVariant('old',this)">Degraded</button>
   </div>
-  <div class="table-wrap">
-    <table>
+  <div class="table-wrap" style="overflow-x:auto">
+    <table style="min-width:1170px">
       <thead><tr>
         <th style="width:48px">#</th>
         <th style="width:210px" onclick="sortBy('display',this)">Model <span class="sort-arrow">↕</span></th>
         <th style="width:96px" class="sorted" onclick="sortBy('overall',this)">Overall ↑ <span class="sort-arrow">▼</span></th>
-        <th style="width:92px" onclick="sortBy('macro_cer',this)">Macro CER ↓ <span class="sort-arrow">↕</span></th>
-        <th style="width:108px" onclick="sortBy('high',this)"><span id="h-high">High</span> <span class="sort-arrow">↕</span></th>
-        <th style="width:108px" onclick="sortBy('mid',this)"><span id="h-mid">Mid</span> <span class="sort-arrow">↕</span></th>
-        <th style="width:108px" onclick="sortBy('low',this)"><span id="h-low">Low</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:96px" onclick="sortBy('non_latin',this)">Non-Latin <span class="sort-arrow">↕</span></th>
+        <th style="width:96px" onclick="sortBy('latin',this)"><span id="h-latin">Latin</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:96px" onclick="sortBy('high',this)"><span id="h-high">High</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:96px" onclick="sortBy('mid',this)"><span id="h-mid">Mid</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:96px" onclick="sortBy('low',this)"><span id="h-low">Low</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:122px" onclick="sortBy('historic',this)"><span id="h-historic">Historic</span> <span class="sort-arrow">↕</span></th>
+        <th style="width:114px" onclick="sortBy('macro_cer',this)">Macro CER ↓ <span class="sort-arrow">↕</span></th>
       </tr></thead>
       <tbody id="lb-body"></tbody>
     </table>
   </div>
   <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#2A6E4A"></div>Overall = avg(High, Mid, Low)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2A6E4A"></div>Overall = avg(Latin, High, Mid, Low)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5B3A8E"></div>Non-Latin = avg(High, Mid, Low)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0F6E56"></div>Latin</div>
     <div class="legend-item"><div class="legend-dot" style="background:#1B4D8E"></div><span id="lg-high">High</span></div>
     <div class="legend-item"><div class="legend-dot" style="background:#B89327"></div><span id="lg-mid">Mid</span></div>
     <div class="legend-item"><div class="legend-dot" style="background:#C8490F"></div><span id="lg-low">Low</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8A857C"></div><span id="lg-historic">Historic</span> (not in Overall)</div>
   </div>
 </div>
 
@@ -191,18 +209,60 @@ footer a{color:var(--ink3);text-decoration:underline}
   </div>
 </div>
 
+<!-- PER-MODEL -->
+<div id="model-view" class="view">
+  <div class="script-controls">
+    <span class="ctrl-label">Model —</span>
+    <select class="script-select" id="model-select" onchange="renderModel()"></select>
+    <span class="ctrl-label" style="margin-left:8px">Variant —</span>
+    <button class="var-btn active" id="mvbtn-plain" onclick="setModelVariant('plain',this)">Plain</button>
+    <button class="var-btn" id="mvbtn-old" onclick="setModelVariant('old',this)">Degraded</button>
+    <span class="ctrl-label" style="margin-left:8px">Show —</span>
+    <button class="filter-btn active" onclick="setModelMin(0,this)">All scripts</button>
+    <button class="filter-btn" onclick="setModelMin(90,this)">Acc@5 ≥ 90%</button>
+    <button class="filter-btn" onclick="setModelMin(50,this)">≥ 50%</button>
+  </div>
+  <div id="model-info-area"></div>
+  <div class="table-wrap" style="overflow-x:auto">
+    <table class="script-table">
+      <thead id="model-thead"></thead>
+      <tbody id="model-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- BEST PER SCRIPT -->
+<div id="best-view" class="view">
+  <div class="script-controls">
+    <span class="ctrl-label">Variant —</span>
+    <button class="var-btn active" id="bvbtn-plain" onclick="setBestVariant('plain',this)">Plain</button>
+    <button class="var-btn" id="bvbtn-old" onclick="setBestVariant('old',this)">Degraded</button>
+    <span class="ctrl-label" style="margin-left:8px">Sort —</span>
+    <button class="filter-btn active" onclick="setBestSort('tier',this)">Tier</button>
+    <button class="filter-btn" onclick="setBestSort('acc5',this)">Top Acc@5</button>
+    <button class="filter-btn" onclick="setBestSort('name',this)">Script</button>
+  </div>
+  <div id="best-info-area"></div>
+  <div class="table-wrap" style="overflow-x:auto">
+    <table class="script-table">
+      <thead id="best-thead"></thead>
+      <tbody id="best-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
 <footer>
   <p id="footer-text"></p>
   <p><a href="https://github.com/cisnlp/GlotOCR-bench" target="_blank">↗ github.com/cisnlp/GlotOCR-bench</a> ·
-  data: <a href="results/index.json" target="_blank">results/index.json</a> and one JSON per model under results/</p>
+  data: <a href="results/all.json" target="_blank">results/all.json</a> (all models) and one JSON per model under results/</p>
 </footer>
 
 <script>
-let RAW={}, META={};   // filled from results/index.json and the model files it lists
+let RAW={}, META={};   // filled from results/all.json
 
 
-function buildModels(variant){
-  return Object.entries(RAW[variant]||{}).map(([key,v])=>({key,...v}));
+function buildModels(variant){  // models made for some scripts only have no overall score: per-script view only
+  return Object.entries(RAW[variant]||{}).filter(([,v])=>v.overall!=null).map(([key,v])=>({key,...v}));
 }
 
 let overallVariant='plain', scriptVariant='plain';
@@ -224,7 +284,9 @@ function interp(h1,h2,t){
 
 function heatColor(acc5,tier){
   const t=Math.min(1,acc5/100);
-  if(tier==='high') return interp('#EAF3DE','#0F6E56',t);
+  if(tier==='latin') return interp('#EAF3DE','#0F6E56',t);
+  if(tier==='high') return interp('#EAF0FA','#3A3F9E',t);
+  if(tier==='historic') return interp('#F2F0EC','#5A564E',t);
   if(tier==='mid')  return interp('#EEF4FB','#1B4D8E',t);
   return interp('#FDF2EE','#C8490F',t);
 }
@@ -276,10 +338,13 @@ function renderOverall(){
       <td><span class="rank-badge ${bc}">${rank}</span></td>
       <td><div class="model-cell"><span class="model-name">${m.display}</span><span class="type-tag ${tc}">${tl}</span></div></td>
       <td>${bar(m.overall,'bar-overall')}</td>
-      <td><span class="cer-val">${m.macro_cer.toFixed(1)}</span></td>
+      <td>${bar(m.non_latin,'bar-nonlatin')}</td>
+      <td>${bar(m.latin,'bar-latin')}</td>
       <td>${bar(m.high,'bar-high')}</td>
       <td>${bar(m.mid,'bar-mid')}</td>
       <td>${bar(m.low,'bar-low')}</td>
+      <td>${bar(m.historic,'bar-historic')}</td>
+      <td><span class="cer-val">${m.macro_cer.toFixed(1)}</span></td>
     </tr>`;
   }).join('');
 }
@@ -287,10 +352,10 @@ function renderOverall(){
 /* script view */
 function buildScriptSelect(){
   const ref=RAW.plain[META.script_order_reference].scripts;
-  const tierOrder={high:0,mid:1,low:2};
+  const tierOrder={latin:0,high:1,mid:2,low:3,historic:4};
   const sorted=[...ref].sort((a,b)=>tierOrder[a.tier]!==tierOrder[b.tier]
     ?tierOrder[a.tier]-tierOrder[b.tier]:b.acc5-a.acc5);
-  const tierLabel={high:META.tiers.high.label,mid:META.tiers.mid.label,low:META.tiers.low.label};
+  const tierLabel=Object.fromEntries(Object.entries(META.tiers).map(([k,v])=>[k,v.label]));
   document.getElementById('script-select').innerHTML=sorted.map(s=>
     `<option value="${s.code}">[${tierLabel[s.tier]}] ${s.name} (${s.code})</option>`
   ).join('');
@@ -326,7 +391,7 @@ function renderScript(){
   }
   const tier=scriptMeta.tier;
   const n=tierCounts();
-  const tierLabels={high:n.high===1?'High-resource · '+tierNames('high')+' only':'High-resource · 1 of '+n.high,mid:'Mid-resource · 1 of '+n.mid,low:'Low-resource · 1 of '+n.low};
+  const tierLabels=Object.fromEntries(Object.keys(n).map(k=>[k,n[k]===1?META.tiers[k].label:META.tiers[k].label+' · 1 of '+n[k]]));
   const tierCls='tier-'+tier;
   let rows=Object.entries(src).map(([mkey,mdata])=>{
     const sc=mdata.scripts.find(s=>s.code===code);
@@ -387,70 +452,167 @@ function switchTab(name,btn){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById(name+'-view').classList.add('active');
   if(name==='script') renderScript();
+  if(name==='model') renderModel();
+  if(name==='best') renderBest();
 }
 
-/* data: results/index.json lists the variants and, for each, one JSON file per model */
+/* best per script: the top model of every script (all models, also those made for some scripts) */
+let bestVariant='plain', bestSort='tier';
+function setBestVariant(v,el){
+  bestVariant=v;
+  ['plain','old'].forEach(x=>document.getElementById('bvbtn-'+x).classList.remove('active'));
+  el.classList.add('active'); renderBest();
+}
+function setBestSort(k,el){
+  bestSort=k;
+  document.querySelectorAll('#best-view .filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); renderBest();
+}
+function renderBest(){
+  const src=RAW[bestVariant]||{}, by={};
+  for(const [key,m] of Object.entries(src)) for(const s of m.scripts){
+    (by[s.code]=by[s.code]||{code:s.code,name:s.name,tier:s.tier,samples:s.samples,res:[]}).res.push({display:m.display,type:m.type,acc5:s.acc5,cer:s.cer});
+  }
+  const tierOrder={latin:0,high:1,mid:2,low:3,historic:4};
+  const rows=Object.values(by).map(r=>{r.res.sort((a,b)=>b.acc5-a.acc5||a.cer-b.cer); const top=r.res[0];
+    r.best=r.res.filter(x=>x.acc5===top.acc5&&x.cer===top.cer); r.top=top; r.second=r.res.find(x=>!r.best.includes(x)); return r;});
+  rows.sort((a,b)=>bestSort==='acc5'?b.top.acc5-a.top.acc5:bestSort==='name'?a.name.localeCompare(b.name)
+    :tierOrder[a.tier]-tierOrder[b.tier]||b.top.acc5-a.top.acc5);
+  const wins={}; rows.filter(r=>r.top.acc5>0).forEach(r=>r.best.forEach(x=>wins[x.display]=(wins[x.display]||0)+1));
+  const leaders=Object.entries(wins).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([d,n])=>`${d} (${n})`).join(' · ');
+  const cnt=t=>rows.filter(r=>r.top.acc5>=t).length;
+  const stat=(l,v)=>`<div class="script-stat"><span class="sl">${l}</span><span class="sv">${v}</span></div>`;
+  document.getElementById('best-info-area').innerHTML=`<div class="script-info"><div class="script-stat-row">
+    ${stat('Scripts',rows.length)}${stat('Best ≥ 90%',cnt(90))}${stat('Best ≥ 50%',cnt(50))}${stat('Best < 5%',rows.length-cnt(5))}</div>
+    <p style="font-size:12px;color:var(--ink2);margin-top:8px">Most scripts won: ${leaders}</p></div>`;
+  document.getElementById('best-thead').innerHTML=`<tr>
+    <th style="min-width:190px">Script</th><th style="min-width:110px">Tier</th><th style="min-width:200px">Best model</th>
+    <th style="min-width:140px">Top Acc@5</th><th style="min-width:72px">CER</th><th style="min-width:200px">Runner-up</th></tr>`;
+  document.getElementById('best-tbody').innerHTML=rows.map((r,i)=>{
+    const bg=heatColor(r.top.acc5,r.tier);
+    const zero=r.top.acc5===0;
+    const names=zero?`<span style="font-size:12px;color:var(--ink3)">no model above 0%</span>`
+      :r.best.map(x=>`<span class="model-name">${x.display}</span>`).join('<br>');
+    const sec=!zero&&r.second?`<span style="font-size:12px;color:var(--ink2)">${r.second.display} · ${r.second.acc5.toFixed(1)}%</span>`:'';
+    return `<tr style="animation-delay:${Math.min(i,40)*12}ms">
+      <td><div class="model-cell"><span class="model-name">${r.name}</span><span style="font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace">${r.code}</span></div></td>
+      <td><span class="tier-badge tier-${r.tier}">${META.tiers[r.tier].label}</span></td>
+      <td>${names}${!zero&&r.best.length>1?`<span style="font-size:11px;color:var(--ink3)"> (tie)</span>`:''}</td>
+      <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,r.top.acc5).toFixed(1)}%;background:${bg}"></div></div><span class="bar-num">${r.top.acc5.toFixed(1)}%</span></div></td>
+      <td><span class="cer-val">${r.top.cer.toFixed(1)}</span></td>
+      <td>${sec}</td></tr>`;
+  }).join('');
+}
+
+/* model view: every script of one model, best first */
+let modelVariant='plain', modelMin=0;
+function buildModelSelect(){
+  const sel=document.getElementById('model-select');
+  const ms=Object.entries(RAW.plain).sort((a,b)=>(b[1].overall??-1)-(a[1].overall??-1));
+  sel.innerHTML=ms.map(([k,v])=>`<option value="${k}">${v.display}${v.overall==null?' (some scripts only)':''}</option>`).join('');
+}
+function setModelVariant(v,el){
+  modelVariant=v;
+  ['plain','old'].forEach(x=>document.getElementById('mvbtn-'+x).classList.remove('active'));
+  el.classList.add('active'); renderModel();
+}
+function setModelMin(v,el){
+  modelMin=v;
+  document.querySelectorAll('#model-view .filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); renderModel();
+}
+function renderModel(){
+  const key=document.getElementById('model-select').value;
+  const m=(RAW[modelVariant]||{})[key];
+  const area=document.getElementById('model-info-area');
+  if(!m){
+    area.innerHTML='<p class="no-data">This model has no degraded run — switch to Plain.</p>';
+    document.getElementById('model-thead').innerHTML=''; document.getElementById('model-tbody').innerHTML='';
+    return;
+  }
+  const all=[...m.scripts].sort((a,b)=>b.acc5-a.acc5||a.cer-b.cer);
+  const cnt=t=>all.filter(s=>s.acc5>=t).length;
+  const stat=(l,v)=>`<div class="script-stat"><span class="sl">${l}</span><span class="sv">${v}</span></div>`;
+  area.innerHTML=`
+    <div class="script-info">
+      <div class="script-title-row"><span class="script-title">${m.display}</span>
+        <span class="type-tag ${m.type==='api'?'type-api':'type-open'}">${m.type==='api'?'API':'Open'}</span>
+        ${m.coverage?`<span style="font-size:12px;color:var(--ink3);font-family:'DM Mono',monospace">${m.coverage} scripts</span>`:''}</div>
+      <div class="script-stat-row">
+        ${m.overall!=null?stat('Overall',m.overall.toFixed(1)+'%'):''}
+        ${stat('Scripts ≥ 90%',cnt(90)+' of '+all.length)}
+        ${stat('Scripts ≥ 50%',cnt(50))}
+        ${stat('Scripts ≥ 5%',cnt(5))}
+      </div>
+    </div>`;
+  const rows=all.filter(s=>s.acc5>=modelMin);
+  document.getElementById('model-thead').innerHTML=`<tr>
+    <th style="min-width:46px">#</th><th style="min-width:190px">Script</th><th style="min-width:110px">Tier</th>
+    <th style="min-width:84px">CER ↓</th><th style="min-width:140px">Acc@5 ↑</th><th style="min-width:84px">Heat</th></tr>`;
+  document.getElementById('model-tbody').innerHTML=rows.length?rows.map((s,i)=>{
+    const bg=heatColor(s.acc5,s.tier), fg=heatText(s.acc5);
+    return `<tr style="animation-delay:${Math.min(i,40)*12}ms">
+      <td><span class="rank-badge">${i+1}</span></td>
+      <td><div class="model-cell"><span class="model-name">${s.name}</span><span style="font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace">${s.code}</span></div></td>
+      <td><span class="tier-badge tier-${s.tier}">${META.tiers[s.tier].label}</span></td>
+      <td><span class="cer-val">${s.cer.toFixed(1)}</span></td>
+      <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,s.acc5).toFixed(1)}%;background:${bg}"></div></div><span class="bar-num">${s.acc5.toFixed(1)}%</span></div></td>
+      <td><span class="heat-cell" style="background:${bg};color:${fg}">${s.acc5.toFixed(1)}%</span></td></tr>`;
+  }).join(''):`<tr><td colspan="6" class="no-data">No script reaches ${modelMin}% Acc@5.</td></tr>`;
+}
+
+/* data: results/all.json holds results/index.json and every model file; results/version.json names its version */
 function scriptsOf(variant){ const m=Object.values(RAW[variant]||{})[0]; return m?m.scripts:[]; }
 function tierCounts(){
-  const c={high:0,mid:0,low:0};
+  const c={latin:0,high:0,mid:0,low:0,historic:0};
   scriptsOf('plain').forEach(s=>c[s.tier]++);
   return c;
 }
 function tierNames(tier,key='name'){ return scriptsOf('plain').filter(s=>s.tier===tier).map(s=>s[key]); }
 function fillText(){
   const set=(id,t)=>{document.getElementById(id).textContent=t;};
-  const n=tierCounts(), total=n.high+n.mid+n.low;
-  const plain=Object.values(RAW.plain);
+  const n=tierCounts(), total=Object.values(n).reduce((a,b)=>a+b,0);
+  const plain=Object.values(RAW.plain).filter(v=>v.overall!=null);
   const lowBest=plain.reduce((a,b)=>b.low>a.low?b:a,plain[0]);
-  const midOrder=META.tiers.mid.scripts.filter(c=>tierNames('mid','code').includes(c));
   const v=META.variants;
+  const names=Object.fromEntries(scriptsOf('plain').map(s=>[s.code,s.name]));
+  const list=t=>META.tiers[t].scripts.map(c=>names[c]||c).join(', ');
   set('eyebrow','Benchmark · arXiv '+META.arxiv);
   document.getElementById('paper-link').href=META.paper;
   set('date-tag',META.date+' · '+META.version);
   set('n-models',plain.length);
   set('n-scripts',total);
-  set('tier-split',`${n.high} high · ${n.mid} mid · ${n.low} low`);
+  set('tier-split',`${n.latin} Latin · ${n.high} high · ${n.mid} mid · ${n.low} low · ${n.historic} historic`);
   set('low-best',lowBest.low.toFixed(1)+'%');
-  set('low-sub',`${n.low} scripts, best model`);
-  set('h-high',`High — ${n.high===1?tierNames('high')[0]:n.high+' scripts'}`);
-  set('h-mid',`Mid — ${n.mid} scripts`);
-  set('h-low',`Low — ${n.low} scripts`);
-  set('lg-high','High = '+tierNames('high').join(' · '));
-  set('lg-mid','Mid = '+midOrder.join(' · '));
-  set('lg-low',`Low = ${n.low} remaining scripts`);
-  const names=Object.fromEntries(scriptsOf('plain').map(s=>[s.code,s.name]));
+  set('low-sub',`${n.low} living scripts, best model`);
+  set('h-high',`High — ${n.high}`);
+  set('h-mid',`Mid — ${n.mid}`);
+  set('h-low',`Low — ${n.low}`);
+  set('h-historic',`Historic — ${n.historic}`);
+  set('lg-high','High = '+list('high'));
+  set('lg-mid',`Mid = ${n.mid} scripts`);
+  set('lg-low',`Low = ${n.low} living scripts`);
+  set('lg-historic',`Historic = ${n.historic} scripts`);
+  const r=META.tiers;
   document.getElementById('footer-text').innerHTML=
     `Source: Kargaran et al. (2026) · ${META.title}<br>`+
-    `Tiers: High = ${tierNames('high').join(', ')} · Mid = ${midOrder.map(c=>names[c]).join(', ')} · Low = ${n.low} remaining scripts<br>`+
-    `Overall Acc@5 = (High + Mid + Low) / 3 · Macro CER = unweighted mean over all ${total} scripts<br>`+
+    `Tiers by FineWeb-2 text per script and UAX #31 (<a href="results/tiers.tsv" target="_blank">results/tiers.tsv</a>): `+
+    `High = ${r.high.rule}: ${list('high')} · Mid = ${r.mid.rule}: ${list('mid')} · Low = ${r.low.rule} (${n.low}) · Historic = ${r.historic.rule} (${n.historic})<br>`+
+    `Overall Acc@5 = (Latin + High + Mid + Low) / 4 · Non-Latin = (High + Mid + Low) / 3 · Historic is not in Overall · Macro CER = unweighted mean over all ${total} scripts<br>`+
     `Variants: ${Object.entries(v).map(([k,x])=>`${x.label.toLowerCase()} = ${x.description} (${x.models.length} models)`).join(' · ')}`;
 }
-fetch('results/index.json').then(r=>r.json()).then(meta=>{
-  META=meta;
-  const jobs=[];
-  for(const [variant,info] of Object.entries(meta.variants)){
-    RAW[variant]={};
-    info.models.forEach(path=>{RAW[variant][path]=null; jobs.push(fetch(path).then(r=>r.json()).then(m=>[variant,path,m]));});
-  }
-  return Promise.all(jobs);
-}).then(files=>{
+fetch('results/version.json',{cache:'no-store'}).then(r=>r.json())
+.then(v=>fetch('results/all.json?v='+v.version)).then(r=>r.json())
+.then(all=>{
+  META=all.index;
   // keep the order of results/index.json; the model's key is its "model" field
   const ordered={};
-  for(const [variant,info] of Object.entries(META.variants)){
+  for(const [variant,list] of Object.entries(all.models)){
     ordered[variant]={};
-    info.models.forEach(path=>{
-      const [, , m]=files.find(f=>f[0]===variant&&f[1]===path);
-      const {model,variant:_v,...rest}=m;
-      ordered[variant][model]=rest;
-    });
+    list.forEach(m=>{ const {model,variant:_v,...rest}=m; ordered[variant][model]=rest; });
   }
-  RAW=ordered;
-  fillText();
-  buildScriptSelect();
-  renderOverall();
-}).catch(e=>{
-  document.getElementById('lb-body').innerHTML=`<tr><td colspan="7">Could not load the results (${e.message}).</td></tr>`;
-});
+  RAW=ordered; fillText(); buildScriptSelect(); buildModelSelect(); renderOverall();
+}).catch(e=>{ document.getElementById('lb-body').innerHTML=`<tr><td colspan="11">Could not load the results (${e.message}).</td></tr>`; });
 </script>
 </body>
 </html>

@@ -1,0 +1,27 @@
+{
+ "model": "manga-ocr",
+ "variant": "plain",
+ "display": "manga-ocr",
+ "type": "open",
+ "macro_cer": 28.86,
+ "overall": null,
+ "non_latin": null,
+ "macro": null,
+ "latin": null,
+ "high": null,
+ "mid": null,
+ "low": null,
+ "historic": null,
+ "v1": null,
+ "coverage": "1/158",
+ "scripts": [
+  {
+   "code": "Jpan",
+   "name": "Japanese",
+   "tier": "high",
+   "acc5": 4.0,
+   "cer": 28.86,
+   "samples": 100
+  }
+ ]
+}

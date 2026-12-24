@@ -27,7 +27,7 @@ The benchmark dataset is available at:
 Per-model evaluation results are available at:
 [cis-lmu/GlotOCR-bench-v1.0-results](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench-v1.0-results)
 
-The leaderboard at [cisnlp.github.io/GlotOCR-bench](https://cisnlp.github.io/GlotOCR-bench/) reads its numbers from [`results/`](results/): [`results/index.json`](results/index.json) describes the benchmark (metrics, tiers, variants) and lists one JSON file per model and variant (`results/plain/<model>.json`, `results/old/<model>.json`, the degraded rendering), each with the overall and tier scores and, for every script, its Acc@5, CER and number of samples.
+The leaderboard at [cisnlp.github.io/GlotOCR-bench](https://cisnlp.github.io/GlotOCR-bench/) reads its numbers from [`results/`](results/): [`results/index.json`](results/index.json) describes the benchmark (metrics, tiers, variants) and lists one JSON file per model and variant (`results/plain/<model>.json`, `results/old/<model>.json`, the degraded rendering), each with the overall and tier scores and, for every script, its Acc@5, CER and number of samples. The page itself loads only [`results/all.json`](results/all.json), which holds `index.json` and every model file. It asks for `all.json?v=<version>` with the version from [`results/version.json`](results/version.json), so browsers fetch new data right after an update. `export_results.py` and `tiers.py` rewrite both files.
 
 ---
 
@@ -90,6 +90,16 @@ Models that are not there, or that we run differently, have a script in `evaluat
 - `qianfan.py`: Qianfan-OCR (baidu/Qianfan-OCR) on vLLM, with the prompt "Parse this document to Markdown."
 - `surya_ocr2.py`: Surya OCR 2 through the uv-scripts/ocr script, reading the local benchmark files.
 - `unlimited_ocr2.py`: Unlimited-OCR-2 (baidu/Unlimited-OCR-2) on its SGLang build, one page per request.
+- `vlm_ocr.py`: vision-language models on vLLM, one preset per model. OCR models use the prompt of their model card. General models (Gemma, Qwen, InternVL, MiniCPM-V, Kimi-VL, GLM-4.1V, Mistral Small) use one plain OCR prompt. Typhoon OCR runs on Thai only and Qari-OCR on Arabic only.
+- `api_ocr.py`: models behind an Anthropic-compatible Messages API (Claude Opus 5.6) or an OpenAI-compatible Chat Completions API (GPT-6.1 Sol), with the plain OCR prompt of `vlm_ocr.py`. Claude Opus 5.6: thinking disabled and effort low; it accepts only temperature 1 and still thought on 13% of the images. GPT-6.1 Sol: reasoning effort low (it ignores none and minimal), default temperature.
+- `bdrc_tibetan.py`: BDRC Tibetan OCR (BDRC/tibetan-ocr) with transformers, Tibetan only.
+- `easy_ocr.py`: EasyOCR 1.7.2. EasyOCR is told the script of each image, like Tesseract.
+- `pp_ocrv5.py`: PP-OCRv5 (paddleocr 3.8.0). PP-OCRv5 is told the script of each image, like Tesseract.
+- `kraken_ocr.py`: Kraken 7.3 with its published script models, only on the scripts that have one.
+- `manga.py`: manga-ocr (kha-white/manga-ocr-base), Japanese only.
+- `uv_hook/`: runs an unchanged uv-scripts/ocr script on the local benchmark files (see its docstring). We used uv-scripts commit 7eff9fb. Changes: jina-ocr-v1 with vllm==0.29.0, paddleocr-vl with vllm==0.30.0, unlimited-ocr-vllm with the vLLM wheel of commit 7aaf016a14ef897f6840d70b27a84c2f20fb061e (wheels.vllm.ai), and minicpm-ocr with its SDK and layout model installed outside the Docker image.
+
+Models that run only on some scripts are listed with their coverage and get no overall score.
 
 `evaluation/metrics/export_results.py` writes the leaderboard files in `results/` from the metrics of one run.
 
@@ -115,9 +125,17 @@ Results are saved per model under `evaluation/res_v1.0/`, including per-script, 
 - CER is the Levenshtein distance divided by the length of the ground truth, with all whitespace removed and capped at 1.
 - To allow for small expected variations in the output, each sample gets the lowest CER of six comparisons: as written, against the reversed ground truth, both lowercased, lowercased and reversed, with nonspacing marks (Unicode category Mn) removed from the output, and lowercased with those marks removed.
 - Reported scores are therefore upper bounds of a strict CER.
+- Before scoring, markup is removed from every output (`clean_markup` in `evaluation/metrics/configs.py`): think blocks, images, HTML tags and entities, LaTeX wrappers, table rules and bars, `*`, backticks and heading marks. The reference texts have none of these.
 - Acc@k is the share of samples with CER of at most k%.
 - ScriptAcc is the share of outputs whose main script (by [GlotScript](https://github.com/cisnlp/GlotScript)) is the expected script.
-- Tiers: high = Latn; mid = Arab, Cyrl, Deva, Hani, Jpan, Hang, Grek, Hebr, Thai; low = all other scripts. A tier score is the mean over its scripts, and Overall is the mean of the three tiers.
+- Tiers (scoring v2, [`results/tiers.tsv`](results/tiers.tsv)), built by `evaluation/metrics/tiers.py` from the [FineWeb-2](https://github.com/huggingface/fineweb-2) text per script and the UAX #31 class in [CLDR](https://github.com/unicode-org/cldr/blob/main/common/properties/scriptMetadata.txt):
+  - Latin: Latn.
+  - High: other scripts with at least 1 TB of FineWeb-2 text (Cyrl, Hani, Jpan, Arab).
+  - Mid: 10 GB to 1 TB (18 scripts).
+  - Low: living scripts with less than 10 GB or none (62).
+  - Historic: UAX #31 Excluded scripts, except 24 living ones listed with a reason in `tiers.py` (73).
+- A tier score is the mean over its scripts. Overall is the mean of Latin, High, Mid and Low. Non-Latin is the mean of High, Mid and Low. Historic is reported apart.
+- The v1 scores of the paper are kept as `v1` in each results file. In v1, high = Latn, mid = Arab, Cyrl, Deva, Hani, Jpan, Hang, Grek, Hebr, Thai and low = all other scripts. Overall is the mean of these three tiers.
 
 ---
 
